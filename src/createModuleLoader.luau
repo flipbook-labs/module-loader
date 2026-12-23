@@ -18,6 +18,7 @@ local types = require("@root/types")
 
 type ModuleFactory = (...unknown) -> () -> ...unknown
 
+type LoadModule = types.LoadModule
 type LoadedModule = types.LoadedModule
 type ModuleLoader = types.ModuleLoader
 type ModuleRegistry = types.ModuleRegistry
@@ -71,7 +72,7 @@ local DEFAULT_DEPENDENCIES: ModuleLoaderDependencies = {
 	-- debug.loadmodule only exists behind an engine flag, so Roblox's type
 	-- definitions leave it out and `debug.loadmodule` fails analysis. rawget
 	-- reads the same field without the type checker looking it up.
-	loadmodule = rawget(debug, "loadmodule"),
+	loadmodule = rawget((debug :: unknown) :: { [string]: unknown }, "loadmodule") :: LoadModule?,
 	resolveModulePath = if isResolveModulePathEnabled
 		then bind(ScriptService.ResolveModulePath, ScriptService)
 		else nil,
@@ -361,11 +362,12 @@ function createModuleLoader(dependencies: ModuleLoaderDependencies?): ModuleLoad
 			end
 
 			local exports: types.Packed<unknown>
-			local ok, err = xpcall(function()
+			local ok, err = xpcall(function(): unknown
 				-- Notice how the arguments here map to the params in
 				-- `getModuleFunction`, which in this case is `script`,
 				-- `require`, and `_G` in the context of the loaded module.
 				exports = table.pack(moduleFunction(resolvedModule, childRequire, globals))
+				return nil
 			end, recordError)
 
 			if not ok then

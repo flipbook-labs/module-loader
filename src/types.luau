@@ -1,3 +1,7 @@
+-- Moonwave parses `@interface` fields one line at a time, so the `ModuleLoader`
+-- fields can't wrap without merging into the interface description.
+-- lute-lint-global-ignore(comment_line_length)
+
 export type Packed<T> = { [number]: T, n: number }
 
 export type LoadedModule = {

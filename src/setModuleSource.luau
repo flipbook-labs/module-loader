@@ -5,11 +5,11 @@ end)
 
 local function setModuleSource(moduleScript: ModuleScript, newSource: string): boolean
 	if ScriptEditorService then
-		local ok = pcall(function()
-			ScriptEditorService:UpdateSourceAsync(moduleScript, function()
+		local ok = pcall(function(service: ScriptEditorService)
+			service:UpdateSourceAsync(moduleScript, function()
 				return newSource
 			end)
-		end)
+		end, ScriptEditorService)
 		if ok then
 			return true
 		end

@@ -20,13 +20,13 @@ jobs:
           # exist. Full history guarantees it (the default depth-1 checkout does not).
           fetch-depth: 0
 
-      - uses: flipbook-labs/changewrite@v0.16.0
+      - uses: flipbook-labs/changewrite@v0.17.1
         with:
           require-entry: 'true'
 
       # Clear the publish-lock status on this PR's head so a required check can pass.
       # The publish PR gets its lock managed by the release workflow instead.
-      - uses: flipbook-labs/changewrite/publish-lock@v0.16.0
+      - uses: flipbook-labs/changewrite/publish-lock@v0.17.1
         if: github.head_ref != 'publish-next-version'
         with:
           locked: false
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: CompeyDev/setup-rokit@v0.2.1
+      - uses: CompeyDev/setup-rokit@b6ae4cc687c3e594f679977282191d4719daaf17 # v0.2.2
         with:
           version: v1.2.0
 
@@ -69,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: CompeyDev/setup-rokit@v0.2.1
+      - uses: CompeyDev/setup-rokit@b6ae4cc687c3e594f679977282191d4719daaf17 # v0.2.2
         with:
           version: v1.2.0
 
@@ -85,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: CompeyDev/setup-rokit@v0.2.1
+      - uses: CompeyDev/setup-rokit@b6ae4cc687c3e594f679977282191d4719daaf17 # v0.2.2
         with:
           version: v1.2.0
 

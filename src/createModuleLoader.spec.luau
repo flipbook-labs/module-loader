@@ -1095,7 +1095,7 @@ describe("RobloxScript security", function()
 			loadmodule = function(_moduleScript)
 				return function()
 					return script.Name
-				end
+				end, nil, nil
 			end,
 		})
 
@@ -1118,7 +1118,7 @@ describe("RobloxScript security", function()
 				-- The cast keeps the type checker from resolving `Helper`
 				-- next to this spec. At runtime both globals belong to the
 				-- Story module.
-				return (require :: (moduleScript: Instance) -> unknown)(script.Parent.Helper)
+				return (require :: (moduleScript: Instance) -> unknown)(assert(script.Parent:FindFirstChild("Helper")))
 			end,
 		}
 
@@ -1126,7 +1126,7 @@ describe("RobloxScript security", function()
 			compile = compileWithoutLoadstring,
 			require = rejectRequire,
 			loadmodule = function(moduleScript)
-				return chunks[moduleScript.Name]
+				return chunks[moduleScript.Name], nil, nil
 			end,
 		})
 
@@ -1148,7 +1148,7 @@ describe("RobloxScript security", function()
 			loadmodule = function(moduleScript)
 				return function()
 					return moduleScript.Name
-				end
+				end, nil, nil
 			end,
 		})
 
@@ -1194,7 +1194,7 @@ describe("RobloxScript security", function()
 			compile = compileWithoutLoadstring,
 			require = rejectRequire,
 			loadmodule = function(_moduleScript)
-				return nil, "Module:1: Expected expression"
+				return nil, "Module:1: Expected expression", nil
 			end,
 		})
 
@@ -1259,7 +1259,7 @@ describe("RobloxScript security", function()
 				loadmoduleCallCount += 1
 				return function()
 					return nil
-				end
+				end, nil, nil
 			end,
 		})
 
