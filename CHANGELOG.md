@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## v1.0.2
+
+Internal 1
+
+### Internal
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/module-loader/main/.changes/assets/kind-tooling-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/module-loader/main/.changes/assets/kind-tooling-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/module-loader/main/.changes/assets/kind-tooling-light.png" alt="Tooling" height="18" align="texttop" /></picture> Upgrade Lute, StyLua, luau-lsp, Rojo, CodeQuality, AgentSkills, and CI actions to current releases. ([#102](https://github.com/flipbook-labs/module-loader/pull/102))
+
 ## v1.0.1
 
 Internal 2
