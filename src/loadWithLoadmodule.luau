@@ -18,19 +18,20 @@ local function loadWithLoadmodule(
 	moduleScript: ModuleScript
 ): (ModuleFunction?, string?, (() -> ())?)
 	if not loadmodule then
-		return nil, nil
+		return nil, nil, nil
 	end
 
 	local ok, moduleChunk, err, cleanupFn = pcall(loadmodule, moduleScript)
 
 	if not ok then
-		return nil, nil
+		return nil, nil, nil
 	end
 
 	if not moduleChunk then
-		return nil, err or `failed to load {moduleScript:GetFullName()}`
+		return nil, err or `failed to load {moduleScript:GetFullName()}`, nil
 	end
 
+	-- lute-lint-ignore(deprecated_api)
 	local defaultEnvironment = getfenv(moduleChunk)
 
 	local function moduleFunction(script: ModuleScript, require: unknown, globals: unknown)
@@ -50,6 +51,7 @@ local function loadWithLoadmodule(
 		}, {
 			__index = defaultEnvironment,
 		}) :: any
+		-- lute-lint-ignore(deprecated_api)
 		setfenv(moduleChunk, environment)
 
 		return moduleChunk()

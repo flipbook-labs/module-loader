@@ -18,6 +18,7 @@ return {
 				-- ModuleLoader keeps its sandbox flag in `_G`, and the specs
 				-- and test runner set `_G` fields on purpose.
 				global_usage = { off = true },
+				if_same_then_else = { off = false },
 			},
 		},
 	},

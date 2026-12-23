@@ -5,9 +5,9 @@ end)
 
 local function getModuleSource(moduleScript: ModuleScript): string?
 	if ScriptEditorService then
-		local ok, result = pcall(function()
-			return ScriptEditorService:GetEditorSource(moduleScript)
-		end)
+		local ok, result = pcall(function(service: ScriptEditorService)
+			return service:GetEditorSource(moduleScript)
+		end, ScriptEditorService)
 		if ok then
 			return result
 		end
